@@ -21,7 +21,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
 import com.yourname.pdftoolkit.data.SafUriManager
 import com.yourname.pdftoolkit.ui.navigation.AppNavigation
-import com.yourname.pdftoolkit.ui.theme.PDFToolkitTheme
+import com.yourname.pdftoolkit.ui.theme.PdfyTheme
 import com.yourname.pdftoolkit.util.CacheManager
 import com.yourname.pdftoolkit.util.RatingManager
 import com.yourname.pdftoolkit.util.ReviewHelper
@@ -76,7 +76,7 @@ class MainActivity : FragmentActivity() {
         Log.d(TAG, "onCreate: After handleIntent, pendingPdfUri=$pendingPdfUri, pendingPdfName=$pendingPdfName, pendingIsLoading=$pendingIsLoading")
         
         setContent {
-            PDFToolkitTheme {
+            PdfyTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background

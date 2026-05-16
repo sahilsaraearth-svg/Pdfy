@@ -90,10 +90,10 @@ fun HomeScreen(
     
     Scaffold(
         topBar = {
-            LargeTopAppBar(
+            TopAppBar(
                 title = {
                     Text(
-                        text = "PDF Toolkit",
+                        text = "Pdfy",
                         fontWeight = FontWeight.Bold
                     )
                 },
@@ -117,7 +117,7 @@ fun HomeScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.largeTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface
                 )
             )
@@ -128,7 +128,7 @@ fun HomeScreen(
                     pdfPickerLauncher.launch(pdfMimeTypes)
                 },
                 icon = { Icon(Icons.Default.FileOpen, contentDescription = null) },
-                text = { Text("Open PDF") },
+                text = { Text("Open") },
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             )
@@ -222,7 +222,7 @@ private fun FeatureCard(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
         Row(
             modifier = Modifier
@@ -232,13 +232,13 @@ private fun FeatureCard(
         ) {
             Surface(
                 shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.primaryContainer,
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                 modifier = Modifier.size(48.dp)
             ) {
                 Icon(
                     imageVector = feature.icon,
                     contentDescription = feature.title,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier
                         .padding(12.dp)
                         .size(24.dp)
